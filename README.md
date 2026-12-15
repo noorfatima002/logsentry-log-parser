@@ -26,3 +26,33 @@ python logentry.py
 ## Output Summary
 
 ![Summary screenshot](summary.png)
+---
+
+# LogSentry: Repeated Failed Login Detector (Week 2)
+
+Builds on Week 1. Counts failed logins per IP and per user, and flags an IP with 5 or more failures within a 2 minute window (brute-force detection).
+
+## New Files
+
+- `detector.py` - the detection script
+- `test_detector.py` - pytest tests
+
+## How to Run
+
+python detector.py
+
+## How to Test
+
+pytest
+
+## What It Does
+
+- Parses timestamps into datetime objects
+- Prints the top 5 IPs and users by failed logins
+- Flags an IP with 5+ failures within 2 minutes using a sliding time window
+- THRESHOLD and WINDOW_MINUTES are set at the top of detector.py, so they can be changed in one place
+- Tests cover a burst (flagged), failures spread over an hour (not flagged), and below threshold (not flagged)
+
+## Result
+
+The sample log includes a burst from 203.0.113.50 (6 failures in under a minute), which is flagged. IPs whose failures are spread over hours are not flagged.
