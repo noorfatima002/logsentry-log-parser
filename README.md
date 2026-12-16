@@ -56,3 +56,24 @@ pytest
 ## Result
 
 The sample log includes a burst from 203.0.113.50 (6 failures in under a minute), which is flagged. IPs whose failures are spread over hours are not flagged.
+---
+
+# LogSentry: Real Log Formats and Alert Reports (Week 3)
+
+Adds a second parser for Linux auth.log (sshd) lines, a --format option, error handling, and exports.
+
+## How to Run
+
+python detector.py --file sample_auth.log --format simple
+python detector.py --file sample_linux_auth.log --format linux
+
+## What It Does
+
+- Supports two log formats (simple and linux)
+- Handles missing, empty and malformed files with clear messages
+- Exports alerts to alerts.csv and alerts.json (time, ip, user, count, rule)
+- Prints a summary table in the terminal
+
+## Note
+
+All logs are made-up samples. No real usernames or IPs are included.

@@ -1,0 +1,2 @@
+time,ip,user,count,rule
+2026-12-15 10:00:01,203.0.113.50,"admin,guest,root,test",6,repeated_failed_logins
