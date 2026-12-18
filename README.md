@@ -77,3 +77,45 @@ python detector.py --file sample_linux_auth.log --format linux
 ## Note
 
 All logs are made-up samples. No real usernames or IPs are included.
+---
+
+# LogSentry: Dashboard and Incident Summary (Week 4)
+
+A Streamlit dashboard that visualises login activity and alerts, plus a short incident report written from the sample data.
+
+## Features
+
+- Upload a log file (simple or linux format)
+- Summary numbers: total logins, failures, successes and alerts
+- Chart of failed logins per minute
+- Table of flagged IPs (5+ failures within 2 minutes)
+- `INCIDENT.md` with a timeline and 5 recommendations
+
+## Files
+
+- `app.py` - the Streamlit dashboard
+- `INCIDENT.md` - incident summary and recommendations
+- `test_week4.py` - tests for the dashboard logic
+- `requirements.txt` - Python dependencies
+
+## Setup
+
+pip install -r requirements.txt
+
+## Run
+
+streamlit run app.py
+
+Then upload `sample_auth.log` (simple format) or `sample_linux_auth.log` (linux format).
+
+## Test
+
+pytest
+
+## Screenshot
+
+![Dashboard](week4_dashboard.png)
+
+## Ethical Note
+
+All logs in this project are made-up samples. No real users, IPs or systems were used. Only analyse logs from systems you own or have written permission to test.
